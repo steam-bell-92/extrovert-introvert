@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f1">
+    <title>Extrovert or Introvert?</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span> personality check</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">QUICK CHECK-IN</p>
+        <h1>Extrovert or introvert?</h1>
+        <p>Set the sliders to what feels most like you.</p>
+      </section>
+
+      <form id="personality-form" class="questionnaire">
+        <label class="question" for="Time_spent_Alone">
+          <span class="question-title">Time spent alone <output for="Time_spent_Alone">4</output></span>
+          <span class="slider-line">
+            <input id="Time_spent_Alone" name="Time_spent_Alone" type="range" min="0" max="11" value="4">
+          </span>
+          <span class="range-labels"><span>Less</span><span>More</span></span>
+        </label>
+
+        <label class="question" for="Social_event_attendance">
+          <span class="question-title">Social events <output for="Social_event_attendance">4</output></span>
+          <span class="slider-line">
+            <input id="Social_event_attendance" name="Social_event_attendance" type="range" min="0" max="10" value="4">
+          </span>
+          <span class="range-labels"><span>Rarely</span><span>Often</span></span>
+        </label>
+
+        <label class="question" for="Going_outside">
+          <span class="question-title">Going outside <output for="Going_outside">3</output></span>
+          <span class="slider-line">
+            <input id="Going_outside" name="Going_outside" type="range" min="0" max="7" value="3">
+          </span>
+          <span class="range-labels"><span>Rarely</span><span>Often</span></span>
+        </label>
+
+        <label class="question" for="Friends_circle_size">
+          <span class="question-title">Size of your circle <output for="Friends_circle_size">5</output></span>
+          <span class="slider-line">
+            <input id="Friends_circle_size" name="Friends_circle_size" type="range" min="0" max="15" value="5">
+          </span>
+          <span class="range-labels"><span>Smaller</span><span>Larger</span></span>
+        </label>
+
+        <label class="question" for="Post_frequency">
+          <span class="question-title">Social media posts <output for="Post_frequency">3</output></span>
+          <span class="slider-line">
+            <input id="Post_frequency" name="Post_frequency" type="range" min="0" max="10" value="3">
+          </span>
+          <span class="range-labels"><span>Less</span><span>More</span></span>
+        </label>
+
+        <button type="submit">See my result</button>
+      </form>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <p class="eyebrow">YOUR RESULT</p>
+        <h2 id="result-heading"></h2>
+        <p id="result-confidence"></p>
+      </section>
+    </main>
+  </body>
+</html>

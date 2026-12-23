@@ -1,5 +1,4 @@
 from pathlib import Path
-import zipfile
 
 import joblib
 import matplotlib.pyplot as plt
@@ -13,9 +12,6 @@ from sklearn.model_selection import train_test_split
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = PROJECT_ROOT / "data" / "raw" / "personality_dataset.csv"
 MODEL_PATH = PROJECT_ROOT / "models" / "model.joblib"
-APP_PATH = PROJECT_ROOT / "WEB" / "app.py"
-APP_REQUIREMENTS_PATH = PROJECT_ROOT / "WEB" / "requirements.txt"
-ARCHIVE_PATH = PROJECT_ROOT / "personality_app.zip"
 
 class PersonalityClassifier:
     def __init__(self, model_path=MODEL_PATH):
@@ -145,62 +141,6 @@ class PersonalityClassifier:
         acc = accuracy_score(self.y_test, y_pred)
         print(f"Accuracy: {acc:.4f}")
 
-    def create_gradio_app(self):
-        """
-        Generates the app.py file with the CORRECT feature inputs.
-        """
-        app_code = """
-from pathlib import Path
-
-import gradio as gr
-import joblib
-import numpy as np
-
-MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "model.joblib"
-model = joblib.load(MODEL_PATH)
-
-def predict_personality(alone, event, outside, friends, post):
-    # Inputs must match training order:
-    # ['Time_spent_Alone', 'Social_event_attendance', 'Going_outside', 'Friends_circle_size', 'Post_frequency']
-
-    input_array = np.array([[alone, event, outside, friends, post]])
-    prediction = model.predict(input_array)[0]
-
-    # Sklearn usually maps classes alphabetically if not specified.
-    # Assuming standard behavior, but returning raw prediction is safer if string.
-    return str(prediction)
-
-demo = gr.Interface(
-    fn=predict_personality,
-    inputs=[
-        gr.Slider(0, 10, label="Time Spent Alone (Hours)"),
-        gr.Slider(0, 10, label="Social Event Attendance (Count)"),
-        gr.Slider(0, 10, label="Going Outside (Frequency)"),
-        gr.Slider(0, 100, label="Friends Circle Size"),
-        gr.Slider(0, 10, label="Post Frequency (Per Week)")
-    ],
-    outputs="label",
-    title="Introvert vs Extrovert Detector",
-    description="Based on behavioral data, not Big 5 traits."
-)
-
-demo.launch()
-"""
-        # Write files
-        with open(APP_PATH, "w") as f:
-            f.write(app_code)
-            
-        with open(APP_REQUIREMENTS_PATH, "w") as f:
-            f.write("gradio\nscikit-learn\nnumpy\njoblib")
-            
-        # Zip it
-        with zipfile.ZipFile(ARCHIVE_PATH, "w") as zipf:
-            zipf.write(self.model_path, arcname="model.joblib")
-            zipf.write(APP_PATH, arcname="app.py")
-            zipf.write(APP_REQUIREMENTS_PATH, arcname="requirements.txt")
-            
-        print("App generated and zipped as 'personality_app.zip'")
-
 # --- Usage ---
 if __name__ == "__main__":
     classifier = PersonalityClassifier()
@@ -213,9 +153,6 @@ if __name__ == "__main__":
         
         # Compare with manual math
         classifier.train_manual_gradient_descent()
-        
-        # Generate the corrected App
-        classifier.create_gradio_app()
         
     except FileNotFoundError:
         print("Please add 'data/raw/personality_dataset.csv' to run.")
