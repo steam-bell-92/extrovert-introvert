@@ -10,8 +10,8 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.model_selection import train_test_split
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = PROJECT_ROOT / "data" / "raw" / "personality_dataset.csv"
-MODEL_PATH = PROJECT_ROOT / "models" / "model.joblib"
+DATA_PATH = PROJECT_ROOT / "data" / "personality_dataset.csv"
+MODEL_PATH = PROJECT_ROOT / "data" / "models" / "model.joblib"
 
 class PersonalityClassifier:
     def __init__(self, model_path=MODEL_PATH):
@@ -155,4 +155,4 @@ if __name__ == "__main__":
         classifier.train_manual_gradient_descent()
         
     except FileNotFoundError:
-        print("Please add 'data/raw/personality_dataset.csv' to run.")
+        print("Please add 'data/personality_dataset.csv' to run.")
